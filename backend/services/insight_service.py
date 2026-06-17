@@ -17,7 +17,7 @@ async def generate_insight(customer_id: str) -> Optional[AIInsight]:
     Pipeline:
     1. Fetch recent events, purchases, and chat history
     2. Build structured context
-    3. Call Mistral-7B-Instruct
+    3. Call llama-7B-Instruct
     4. Parse response defensively with fallbacks
     5. Insert as append-only row
     """
@@ -58,7 +58,7 @@ async def generate_insight(customer_id: str) -> Optional[AIInsight]:
         # Step 5: Build context
         context = _build_context(customer, events, purchases, viewed_products)
         
-        # Step 6: Call LLM (Mistral with fallback to Phi-3 and then rule-based)
+        # Step 6: Call LLM (llama with fallback to Phi-3 and then rule-based)
         insight_data = await _call_llm_for_insight(context)
         
         if not insight_data:
@@ -139,7 +139,7 @@ Task: Analyze this customer's behavior and return a JSON object with:
 
 
 async def _call_llm_for_insight(context: str) -> Optional[Dict[str, Any]]:
-    """Call Mistral API with fallback to Phi-3 using ai_service"""
+    """Call llama API with fallback to Phi-3 using ai_service"""
     from services import ai_service
     
     prompt = f"""<s>[INST] You are a customer behavior analyzer. Analyze the customer profile and activity data provided below.

@@ -42,7 +42,7 @@ A complete omnichannel customer experience platform with persistent AI-driven cu
 - ✅ Event tracking endpoint (all 11 event types)
 - ✅ Customer history / timeline
 - ✅ Personalized recommendations (rule-based: category-based → trending → exclude purchased)
-- ✅ AI insight generation (rule-based fallback, ready for Mistral integration)
+- ✅ AI insight generation (rule-based fallback, ready for llama integration)
 - ✅ Product search & filtering
 - ✅ Automatic data seeding on startup
 
@@ -151,66 +151,6 @@ npm run dev
 4. Check-in fires `store_visit` event
 5. Employee assignment algorithm scores best employee for customer
 
-## API Endpoints
-
-### Products
-- `GET /products` - List products (filters: category, search, min_price, max_price)
-- `GET /products/{id}` - Product detail with reviews and related products
-
-### Events
-- `POST /events/track` - Track a customer event
-- `GET /events/history/{customer_id}` - Get customer timeline
-
-### Recommendations
-- `GET /recommendations/{customer_id}` - Personalized products
-
-### Insights
-- `GET /insights/{customer_id}` - Get latest AI insight (generates if missing)
-- `POST /insights/generate/{customer_id}` - Force insight generation
-
-## File Structure
-
-```
-backend/
-├── main.py                 # FastAPI app with lifespan
-├── requirements.txt        # Python dependencies
-├── .env.example           # Environment template
-├── api/
-│   ├── products.py        # Product routes
-│   ├── events.py          # Event tracking routes
-│   ├── insights.py        # AI insight routes
-│   └── recommendations.py # Recommendation routes
-├── services/
-│   ├── product_service.py       # Product logic
-│   ├── event_service.py         # Event logging + timeline
-│   ├── insight_service.py       # AI insight generation
-│   ├── recommendation_service.py # Recommendation algorithm
-│   ├── customer_service.py      # Customer queries
-│   └── seed_service.py          # Database seeding
-├── models/
-│   └── schemas.py         # Pydantic models
-└── database/
-    ├── db.py              # Supabase connection
-    └── init.sql           # Database schema
-
-frontend/
-├── package.json           # Dependencies
-├── .env.example          # Environment template
-├── tailwind.config.js    # Tailwind CSS config
-├── postcss.config.js     # PostCSS config
-└── src/
-    ├── main.tsx          # Entry point
-    ├── App.tsx           # Router setup
-    ├── stores/           # 5 Zustand stores
-    ├── pages/            # 7 page components
-    ├── components/       # Reusable components
-    └── lib/
-        ├── api.ts        # API client
-        └── useCustomerInsight.ts  # Insight hook
-```
-
-## Real vs Placeholder Features
-
 **🟢 Fully Implemented:**
 - Event tracking to database
 - Product catalog with search/filter
@@ -220,8 +160,8 @@ frontend/
 - All 7 channel UIs
 
 **🟡 Ready for Integration:**
-- AI insights: Can call Mistral API instead of rule-based
-- Chat: Can call Mistral with product grounding
+- AI insights: Can call llama API instead of rule-based
+- Chat: Can call llama with product grounding
 - Embeddings: Can use BAAI/bge-small for semantic search
 - Employee assignment: Algorithm implemented, ready for scoring
 
@@ -240,26 +180,6 @@ frontend/
 - Indexes on (customer_id, created_at) for fast event queries
 - Recommendations computed client-side for instant filtering
 - Product catalog (~50) fits in frontend store
-
-## Customization
-
-### Change Default Customer
-Edit `frontend/src/stores/customerStore.ts`:
-```typescript
-const DEFAULT_CUSTOMER: Customer = {
-  id: '...your customer id',
-  full_name: '...your name',
-  // ...
-};
-```
-
-### Add Event Types
-1. Add to `EventType` enum in `backend/models/schemas.py`
-2. Add tracking call in relevant frontend component
-3. Update `_build_event_text` in `backend/services/event_service.py` for timeline
-
-### Customize Recommendation Algorithm
-Edit `backend/services/recommendation_service.py` `get_recommended_products()` function.
 
 ## Next Steps
 
@@ -288,18 +208,6 @@ Edit `backend/services/recommendation_service.py` `get_recommended_products()` f
 - No ML training required
 - Easy to customize logic
 - Can swap for ML model later
-
-**Why Zustand?**
-- Minimal boilerplate
-- No context provider nesting
-- Works great with hooks
-- Small bundle size
-
-**Why TailwindCSS?**
-- Rapid UI development
-- Consistent design system
-- Small production bundle
-- No CSS naming conflicts
 
 ## Support & Troubleshooting
 

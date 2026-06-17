@@ -88,7 +88,7 @@ async def handle_chat(request: ChatRequest) -> ChatResponse:
     1. Immediately write an ai_query event to Supabase
     2. Classify message intent loosely by keywords
     3. Retrieve relevant products via embedding similarity and category keyword match
-    4. Call Mistral / Phi-3 with a grounded prompt
+    4. Call llama / Phi-3 with a grounded prompt
     5. Write the reply as an ai_response event
     6. Return response Pydantic model
     """
@@ -177,7 +177,7 @@ Keep your answer clear, helpful, professional, and concise.
 
     prompt = f"<s>[INST] {system_prompt}\n\nUser Question: {request.message} [/INST]"
     
-    # Call Mistral / Phi-3
+    # Call llama / Phi-3
     reply = await ai_service.call_llm(prompt, max_new_tokens=350)
     if not reply:
         # Static fallback if HF goes completely offline
