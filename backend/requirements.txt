@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+supabase
+httpx
+requests
+huggingface-hub
