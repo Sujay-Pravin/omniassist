@@ -1,13 +1,4 @@
-interface Product {
-  id: string;
-  name: string;
-  price: number;
-  category: string;
-  rating: number;
-  review_count: number;
-  image_url?: string;
-  stock: number;
-}
+import { type Product } from '../stores/productStore';
 
 interface ProductGridProps {
   products: Product[];

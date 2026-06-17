@@ -14,6 +14,7 @@ export interface EventTrackRequest {
   event_type: string;
   channel: string;
   product_id?: string;
+  product_name?: string;
   metadata?: Record<string, any>;
 }
 

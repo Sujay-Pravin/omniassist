@@ -26,13 +26,8 @@ export function AssistantPage() {
   const handleSendMessage = async () => {
     if (!input.trim() || !customer) return;
 
-    let convId = activeConversationId;
-    const isNewConversation = !convId;
-    
-    // Generate temporary ID if starting a new conversation
-    if (isNewConversation) {
-      convId = `conv_${Date.now()}`;
-    }
+    const isNewConversation = !activeConversationId;
+    const convId = activeConversationId || `conv_${Date.now()}`;
 
     const currentInput = input;
     setInput('');

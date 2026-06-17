@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useCustomerStore } from '../stores/customerStore';
 import { useProductStore } from '../stores/productStore';
-import { useInsightStore } from '../stores/insightStore';
 import { apiClient } from '../lib/api';
 import { type Product } from '../stores/productStore';
 import { ProductGrid } from '../components/ProductGrid';
@@ -28,10 +27,7 @@ export function WebsitePage() {
   const setProducts = useProductStore((state) => state.setProducts);
   const setFilteredCategory = useProductStore((state) => state.setFilteredCategory);
   const setSearchTerm = useProductStore((state) => state.setSearchTerm);
-  const insight = useInsightStore((state) => state.insight);
-
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [recommendedProducts, setRecommendedProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -41,8 +37,7 @@ export function WebsitePage() {
         setProducts(allProducts);
 
         if (customer) {
-          const recs = await apiClient.getRecommendedProducts(customer.id);
-          setRecommendedProducts(recs);
+          await apiClient.getRecommendedProducts(customer.id);
         }
 
         setLoading(false);

@@ -4,6 +4,7 @@ export interface Customer {
   id: string;
   full_name: string;
   username: string;
+  email?: string;
   customer_category?: string;
   lifetime_value: number;
 }

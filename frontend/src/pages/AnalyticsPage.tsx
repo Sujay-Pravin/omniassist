@@ -10,10 +10,7 @@ import {
   Legend,
   PieChart,
   Pie,
-  Cell,
-  LineChart,
-  Line,
-  CartesianGrid
+  Cell
 } from 'recharts';
 
 interface AnalyticsData {

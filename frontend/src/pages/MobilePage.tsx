@@ -12,7 +12,6 @@ export function MobilePage() {
   const insight = useInsightStore((state) => state.insight);
   const setProducts = useProductStore((state) => state.setProducts);
   const cartItems = useCartStore((state) => state.items);
-  const addCartItem = useCartStore((state) => state.addItem);
   const removeCartItem = useCartStore((state) => state.removeItem);
   const updateCartQuantity = useCartStore((state) => state.updateQuantity);
   const clearCart = useCartStore((state) => state.clearCart);
